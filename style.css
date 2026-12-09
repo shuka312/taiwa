@@ -1,0 +1,1253 @@
+:root {
+  --bg-cream: #f4eedc;
+  --bg-warm: #efe2c9;
+  --bordeaux: #7a2828;
+  --dark-brown: #3b2f2f;
+  --accent-gold: #c5a059;
+  --paper: #f7f0df;
+  --card-bg: #fffaf5;
+  --line: rgba(122, 40, 40, 0.24);
+  --soft-gold: #ead9b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  background: repeating-radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 30%),
+    linear-gradient(180deg, var(--bg-warm) 0%, var(--bg-cream) 100%);
+  color: var(--dark-brown);
+  font-family: "Helvetica Neue", "Hiragino Sans", "Arial", sans-serif;
+  line-height: 1.7;
+}
+
+.container {
+  width: min(100%, 560px);
+  margin: 0 auto;
+  text-align: center;
+}
+
+
+.page-nav button {
+  flex: 1;
+  max-width: 220px;
+  min-height: 72px;
+  padding: 14px 24px;
+  border: 2px solid rgba(122, 40, 40, 0.2);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--bordeaux);
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.page-nav button:hover {
+  background: var(--bordeaux);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(122, 40, 40, 0.18);
+}
+
+.category-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.cat-btn {
+  padding: 10px 14px;
+  border: 1px solid rgba(122, 40, 40, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.45);
+  color: var(--dark-brown);
+  font-size: 0.96rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cat-btn.active {
+  background: #3b2f2f;
+  border-color: #3b2f2f;
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(59, 47, 47, 0.25);
+}
+
+.card {
+  position: relative;
+  width: min(100%, 640px);
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 28px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(180deg, var(--paper) 0%, var(--card-bg) 100%);
+  border: 3px solid var(--bordeaux);
+  border-radius: 24px;
+  box-shadow: 0 18px 34px rgba(74, 32, 32, 0.12),
+    inset 0 0 0 8px rgba(201, 168, 106, 0.18);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+.question-text {
+  width: 100%;
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: break-word;
+  font-size: clamp(1.4rem, 2.6vw, 2.5rem);
+  line-height: 1.6;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #2d1f1d;
+  text-align: left;
+}
+
+.next-btn {
+  display: block;
+  width: min(100%, 360px);
+  margin: 24px auto 0;
+  padding: 18px 30px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--bordeaux), #5d1f1f);
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(122, 40, 40, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 20px rgba(122, 40, 40, 0.24);
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(122, 40, 40, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--dark-brown);
+  resize: vertical;
+}
+
+@media (max-width: 540px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .page-nav {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .page-nav button {
+    width: 100%;
+    max-width: none;
+    min-height: 60px;
+  }
+
+  .category-buttons {
+    gap: 8px;
+  }
+
+  .cat-btn {
+    flex: 1 1 calc(50% - 8px);
+    min-width: 120px;
+  }
+
+  .card {
+    min-height: 320px;
+    padding: 18px 16px 14px;
+    background: var(--card-bg);
+    box-shadow: 0 18px 34px rgba(74, 32, 32, 0.12);
+  }
+
+  .question-text {
+    font-size: clamp(1.25rem, 7vw, 2rem);
+  }
+
+  .next-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .page-nav {
+    flex-direction: column;
+  }
+
+  .page-nav button {
+    min-height: 60px;
+    width: 100%;
+    min-height: 60px;
+
+  }
+
+  .card {
+    min-height: 280px;
+    padding: 18px 16px 14px;
+  }
+
+  .next-btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(100%, 760px);
+  }
+
+  .card {
+    max-width: 640px;
+  }
+}
+
+.card[data-category="hobby"] .cardheader {
+  background: linear-gradient(180deg, #7a2828, #5d1f1f);
+}
+
+.card[data-category="travel"] .cardheader {
+  background: linear-gradient(180deg, #28645a, #19483f);
+}
+
+.cardheader {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  min-width: 180px;
+  margin: 0 auto 18px;
+  padding: 10px 20px;
+  background: #7a2828;
+  color: #fffaf0;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.card[data-category="sports"] .cardheader {
+  background: #23476A;
+}
+
+.card[data-category="family"] .cardheader {
+  background: #7D3B4A;
+}
+
+.card[data-category="travel"] .cardheader {
+  background: #A84B2B;
+}
+
+.category-buttons {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cat-btn {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 2px solid var(--bordeaux);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.6);
+  color: var(--bordeaux);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cat-btn:not(.active):hover {
+  background: var(--soft-gold);
+  transform: translateY(-2px);
+}
+
+.cat-btn.active {
+  background: var(--bordeaux);
+  color: #fffaf0;
+  box-shadow: 0 5px 12px rgba(122, 40, 40, 0.2);
+}
+
+.cat-btn:focus-visible {
+  outline: 4px solid rgba(26, 115, 232, 0.4);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(100%, 900px);
+  }
+
+  .card {
+    width: min(100%, 820px);
+    min-height: 500px;
+    padding: 36px 36px 26px;
+    margin: 0 auto;
+  }
+
+  .cardheader {
+    font-size: 1.2rem;
+    padding: 12px 22px;
+  }
+
+
+  .next-btn {
+    min-width: 380px;
+    padding: 18px 32px;
+    font-size: 1.15rem;
+  }
+
+  .page-nav button {
+    max-width: 240px;
+    min-height: 80px;
+    font-size: 1.15rem;
+  }
+}
+
+body {
+  padding: 10px 20px 20px;
+}
+
+.container {
+  margin-top: 0;
+  transform: translateY(-8px);
+}
+
+.page-nav {
+  margin-bottom: 16px;
+}
+
+.card {
+  margin-top: 0;
+  transform: translateY(-4px);
+}
+
+@media (min-width: 768px) {
+  .card {
+    min-height: 470px;
+  }
+}
+
+.card-decorations {
+  display: none;
+  position: absolute;
+  right: 0;
+  bottom: 10px;
+  left: 0;
+  height: 78px;
+  padding: 0 18px;
+  align-items: flex-end;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card[data-category="sports"] {
+  padding-bottom: 96px;
+}
+
+.card[data-category="sports"] .sports-decorations {
+  display: flex;
+}
+
+.card[data-category="sports"] .card-content,
+.card[data-category="sports"] .card-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.card[data-category="hobby"] .cardheader {
+  background: #2d5843;
+}
+
+.decoration-baseball {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.decoration-bat {
+  width: 48px;
+  height: 72px;
+  object-fit: contain;
+}
+
+@media (max-width: 480px) {
+  .card[data-category="sports"] {
+    padding-bottom: 72px;
+  }
+
+  .card-decorations {
+    height: 58px;
+    padding: 0 12px;
+  }
+
+  .decoration-baseball {
+    width: 42px;
+    height: 42px;
+  }
+
+  .decoration-bat {
+    width: 38px;
+    height: 54px;
+  }
+}
+
+.card[data-category="tv"] {
+  padding-bottom: 116px;
+}
+
+.card[data-category="tv"] .tv-decorations {
+  display: flex;
+  bottom: 0;
+  height: 104px;
+  padding: 0 10%;
+}
+
+.card[data-category="tv"] .card-content,
+.card[data-category="tv"] .card-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.decoration-tv {
+  width: 90px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.decoration-star {
+  width: 78px;
+  height: 78px;
+  background: #f5dc45;
+  clip-path: polygon(50% 0, 62% 35%, 100% 35%, 69% 58%, 81% 100%,
+      50% 75%, 19% 100%, 31% 58%, 0 35%, 38% 35%);
+}
+
+@media (max-width: 480px) {
+  .card[data-category="tv"] {
+    padding-bottom: 82px;
+  }
+
+  .card[data-category="tv"] .tv-decorations {
+    height: 70px;
+  }
+
+  .decoration-tv {
+    width: 60px;
+    height: 68px;
+  }
+
+  .decoration-star {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+.card[data-category="family"] {
+  padding-bottom: 112px;
+}
+
+.card[data-category="family"] .family-decorations {
+  display: flex;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 98px;
+  padding: 0 16px;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.card[data-category="family"] .card-content,
+.card[data-category="family"] .card-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.decoration-house {
+  width: 116px;
+  height: 96px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.decoration-clover {
+  width: 94px;
+  height: 94px;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+@media (max-width: 480px) {
+  .card[data-category="family"] {
+    padding-bottom: 82px;
+  }
+
+  .card[data-category="family"] .family-decorations {
+    height: 72px;
+    padding: 0 10px;
+  }
+
+  .decoration-house {
+    width: 82px;
+    height: 70px;
+  }
+
+  .decoration-clover {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+.card[data-category="travel"] {
+  padding-bottom: 112px;
+}
+
+.card[data-category="travel"] .card-footer {
+  position: absolute;
+  right: 20px;
+  bottom: 104px;
+  left: 20px;
+  z-index: 3;
+  text-align: center;
+}
+
+.card[data-category="travel"] .travel-decorations {
+  display: flex;
+  height: 96px;
+  bottom: 0;
+  padding: 0 14px 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+@media (max-width: 480px) {
+  .card[data-category="travel"] {
+    padding-bottom: 82px;
+  }
+
+  .card[data-category="travel"] .card-footer {
+    bottom: 76px;
+  }
+
+  .card[data-category="travel"] .travel-decorations {
+    height: 70px;
+  }
+
+  .decoration-volcano {
+    width: 82px;
+    height: 58px;
+  }
+
+  .decoration-airplane {
+    width: 72px;
+    height: 52px;
+  }
+}
+
+
+
+
+
+
+.card[data-category="hobby"] {
+  padding-bottom: 100px;
+}
+
+.card[data-category="hobby"] .hobby-decorations {
+  display: flex;
+  height: 96px;
+  bottom: 0;
+  padding: 0 18px 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.card[data-category="hobby"] .card-content,
+.card[data-category="hobby"] .card-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.card[data-category="hobby"] .cardheader {
+  width: min(90%, 560px);
+  min-height: 92px;
+  margin: 0 auto 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  background: #2d5843;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  clip-path: polygon(6% 0,
+      94% 0,
+      100% 18%,
+      91% 50%,
+      100% 82%,
+      94% 100%,
+      6% 100%,
+      0 82%,
+      9% 50%,
+      0 18%);
+}
+
+.decoration-book {
+  width: 118px;
+  height: 88px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.decoration-mug {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  object-position: right bottom;
+}
+.card[data-category="travel"] .decoration-volcano {
+  width: 125px;
+  height: 90px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.card[data-category="travel"] .decoration-airplane {
+  width: 92px;
+  height: 66px;
+  object-fit: contain;
+  object-position: right bottom;
+}
+
+@media (max-width: 480px) {
+  .card[data-category="hobby"] {
+    padding-bottom: 82px;
+  }
+
+  .card[data-category="hobby"] .hobby-decorations {
+    height: 72px;
+  }
+
+  .decoration-book {
+    width: 90px;
+    height: 68px;
+  }
+
+  .decoration-mug {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+.cardheader {
+  width: min(90%, 560px);
+  min-height: 92px;
+  margin: 0 auto 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0;
+  color: #fffaf0;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  clip-path: polygon(6% 0,
+      94% 0,
+      100% 18%,
+      91% 50%,
+      100% 82%,
+      94% 100%,
+      6% 100%,
+      0 82%,
+      9% 50%,
+      0 18%);
+}
+
+.card[data-category="hobby"] .cardheader {
+  background: #2d5843;
+}
+
+.card[data-category="travel"] .cardheader {
+  background: #a84b2b;
+}
+
+.card[data-category="sports"] .cardheader {
+  background: #23476a;
+}
+
+.card[data-category="tv"] .cardheader {
+  background: #7a2828;
+}
+
+.card[data-category="family"] .cardheader {
+  background: #7d3b4a;
+}
+
+@media (max-width: 480px) {
+  .cardheader {
+    min-height: 68px;
+    margin-bottom: 24px;
+  }
+}
+
+.card-actions {
+  display: flex;
+  width: min(100%, 760px);
+  gap: 12px;
+  margin: 24px auto 0;
+  justify-content: center;
+}
+
+.card-nav-btn {
+  width: 50%;
+  min-height: 58px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bordeaux);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 10px 18px rgba(122, 40, 40, 0.18);
+}
+
+.prev-btn {
+  background: #fffaf5;
+  color: var(--bordeaux);
+  border: 2px solid var(--bordeaux);
+}
+
+.card-nav-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .card-actions {
+    flex-direction: column;
+  }
+
+  .card-nav-btn {
+    width: 100%;
+  }
+}
+
+.card-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+
+
+.held-list {
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.held-card-item {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card-bg);
+}
+
+.held-card-category {
+  margin-top: 0;
+  color: var(--bordeaux);
+  font-weight: 700;
+  background: var(--bordeaux);
+}
+.held-list {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+}
+
+.held-card {
+  position: relative;
+  width: min(100%,640px);
+  min-height: 420px;
+  margin: 0 auto ;
+  padding: 28px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: center;
+  box-sizing:border-box;
+  background: var(--card-bg);
+  border: 3px solid var(--bordeaux);
+  border-radius: 24px;
+ box-shadow: 0 18px 34px rgba(74,32,32,0.12),
+ inset 0 0 0 8px rgba(201, 168, 106, 0.18);}
+
+.held-card-category {
+  position: absolute;
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 560px);
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2d5843;
+  color: #fffaf0;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  font-weight: 700;
+  clip-path: polygon(
+    6% 0,
+    94% 0,
+    100% 18%,
+    91% 50%,
+    100% 82%,
+    94% 100%,
+    6% 100%,
+    0 82%,
+    9% 50%,
+    0 18%
+  );
+}
+
+.held-card-question {
+  margin-top: 70px;
+  white-space: pre-line;
+  color: #231817;
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  line-height: 1.35;
+  font-weight: 900;
+  text-align: left;
+}
+
+.held-open-button,
+.held-remove-button {
+  min-height: 48px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.held-open-button {
+  border: none;
+  background: var(--bordeaux);
+  color: #fff;
+}
+
+.held-remove-button {
+  border: 2px solid var(--bordeaux);
+  background: #fffaf5;
+  color: var(--bordeaux);
+}
+
+@media (max-width: 540px) {
+  .held-card {
+    min-height: 320px;
+    padding: 18px 16px 14px;
+  }
+}
+@media(max-width){
+  .held-card{
+    min-height: 280px;
+  }
+}
+ 
+@media(min-width:768px){
+  .held-card{
+    width: min(100%,820px);
+    min-height: 470px;
+    padding: 36px 36px 26px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card[data-category="travel"] .card-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    align-items: center;
+    padding-bottom: 88px;
+  }
+
+  .card[data-category="travel"] .question-text {
+    font-size: clamp(1.6rem, 3vw, 2rem);
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+}
+.card-content {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.question-text {
+  text-align: center;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+.card[data-category="travel"] {
+  min-height: 320px;
+  padding: 18px 16px 82px;
+}
+
+.card[data-category="travel"] .card-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 22px;
+}
+
+.card[data-category="travel"] .card-footer {
+  position: absolute;
+  right: 16px;
+  bottom: 68px;
+  left: 16px;
+  z-index: 3;
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.card[data-category="travel"] .travel-decorations {
+  height: 58px;
+  padding: 0 12px 4px;
+}
+
+.card[data-category="travel"] .decoration-volcano {
+  width: 72px;
+  height: 52px;
+}
+
+.card[data-category="travel"] .decoration-airplane {
+  width: 64px;
+  height: 46px;
+}
+@media (min-width: 768px) {
+  .card[data-category="travel"] {
+    width: 820px;
+    min-height: 470px;
+    padding: 36px 36px 26px;
+  }
+
+  .card[data-category="travel"] .card-content {
+    min-height: 0;
+    align-items: center;
+    padding-bottom: 96px;
+  }
+
+  .card[data-category="travel"] .card-footer {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+
+  .card[data-category="travel"] .travel-decorations {
+    height: 96px;
+  }
+}
+.card[data-category="travel"] .question-text {
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+@media (min-width: 768px) {
+  .card[data-category="travel"] .question-text {
+    font-size: clamp(2rem, 3.2vw, 2.8rem);
+    line-height: 1.35;
+  }
+}
+body {
+  background: 
+    url("images/backgroubd/asset-10.svg") left 24px top  24px/85px auto no-repeat,
+   url("images/backgroubd/asset-9.svg")  right 24px top 24px/85px auto no-repeat,
+    url("images/backgroubd/asset-7.svg") left 24px bottom 64px / 85px auto no-repeat,
+    url("images/backgroubd/asset-8.svg") right 24px bottom 64px / 85px auto no-repeat,
+    repeating-radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 30%),
+    linear-gradient(180deg, var(--bg-warm) 0%, var(--bg-cream) 100%);
+  background-attachment: fixed, fixed,fixed,fixed, scroll, scroll;
+}
+
+@media (max-width: 480px) {
+  body {
+    background:
+    url("images/backgroubd/asset-10.svg") left 24px top 24px/72px auto no-repeat,
+     url("images/backgroubd/asset-9.svg") right 16px  top 16px/72px auto no-repeat,
+      url("images/backgroubd/asset-7.svg") left 16px bottom 48px / 72px auto no-repeat,
+      url("images/backgroubd/asset-8.svg") right 16px bottom 50px / 72px auto no-repeat,
+      repeating-radial-gradient(circle at top, rgba(255, 255, 255, 0.5), transparent 30%),
+      linear-gradient(180deg, var(--bg-warm) 0%, var(--bg-cream) 100%);
+    background-attachment: fixed, fixed, fixed, fixed,scroll,scroll;
+  }
+}
+body {
+  align-items: flex-start;
+}
+#holdBtn {
+  background: #23476a;
+  color: #fff;
+  box-shadow: 0 8px 16px rgba(35, 71, 106, 0.18);
+}
+
+#holdBtn[aria-pressed="true"] {
+  background: #2d5843;
+}
+.card-content {
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55); /* 質問文を浮かせるやさしい下地 */
+}
+
+.question-text {
+  font-size: clamp(1.45rem, 2.8vw, 2.35rem);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+  color: #241917;
+  font-weight: 700;
+}
+
+.card-footer {
+  opacity: 0.75;
+  margin-top: 12px;
+}
+
+.card-decorations img,
+.card-decorations span {
+  opacity: 0.55;
+}
+/* =========================================================
+   祖父母向け：文字・ボタンを大きめにしつつ1画面（100dvh）に収める調整
+   ========================================================= */
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  padding: 10px 16px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: min(100%, 780px);
+  margin: 0 auto;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* 1. 上部タブ（カード / 答え・感想 / 保留リスト）：指で押しやすい大きさに */
+.page-nav {
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.page-nav button {
+  min-height: 52px;
+  max-width: 240px;
+  padding: 10px 18px;
+  font-size: 1.12rem;
+  font-weight: 800;
+}
+
+/* 2. カテゴリーボタン：文字を大きく、行間・余白を詰めて1画面に収める */
+.category-buttons {
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.cat-btn {
+  min-height: 42px;
+  padding: 7px 15px;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+/* タイトル「対話のタネ」 */
+h1 {
+  margin: 2px 0 8px;
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  line-height: 1.25;
+}
+
+/* 3. カード本体：高さを抑えつつ、中身の文字を大きく */
+.card,
+.card[data-category="travel"],
+.card[data-category="hobby"],
+.card[data-category="sports"],
+.card[data-category="tv"],
+.card[data-category="family"] {
+  width: min(100%, 760px);
+  min-height: clamp(230px, 32dvh, 320px);
+  padding: 16px 24px 66px;
+  margin: 0 auto;
+  transform: none;
+  justify-content: space-between;
+}
+
+/* カード内のカテゴリー見出し（「趣味」など） */
+.cardheader,
+.card[data-category="hobby"] .cardheader {
+  min-height: 54px;
+  margin: 0 auto 10px;
+  padding: 6px 22px;
+  font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+}
+
+/* 質問文：祖父母向けに大きめ＆左揃えで読みやすく */
+.card-content,
+.card[data-category="travel"] .card-content {
+  padding: 10px 16px;
+  padding-bottom: 10px;
+  flex: 1;
+}
+
+.question-text,
+.card[data-category="travel"] .question-text {
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  font-weight: 800;
+  text-align: left;
+}
+
+/* カードフッター */
+.card-footer,
+.card[data-category="travel"] .card-footer {
+  position: static;
+  margin-top: 6px;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+/* カード内の装飾アイコン */
+.card-decorations,
+.card[data-category="hobby"] .hobby-decorations,
+.card[data-category="sports"] .sports-decorations,
+.card[data-category="tv"] .tv-decorations,
+.card[data-category="family"] .family-decorations,
+.card[data-category="travel"] .travel-decorations {
+  height: 54px;
+  bottom: 4px;
+}
+
+.decoration-book,
+.card[data-category="travel"] .decoration-volcano,
+.decoration-house {
+  width: 74px;
+  height: 52px;
+}
+
+.decoration-mug,
+.card[data-category="travel"] .decoration-airplane,
+.decoration-clover,
+.decoration-baseball,
+.decoration-bat,
+.decoration-tv,
+.decoration-star {
+  width: 50px;
+  height: 50px;
+}
+
+/* 4. 下部ボタン群（「前のカードに戻る」「次のカードをめくる」「☆ あとで話す」） */
+.card-actions {
+  width: min(100%, 680px);
+  margin: 12px auto 0;
+  gap: 8px;
+  flex-direction: column;
+}
+
+.card-nav-btn,
+.next-btn,
+#holdBtn {
+  width: 100%;
+  max-width: 520px;
+  min-height: 48px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  border-radius: 999px;
+}
+
+/* 5. ページ番号（1 / 6） */
+.page-counter,
+.card-actions + p,
+.card-actions + div {
+  margin-top: 6px;
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+html,
+body {
+  height: auto;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  align-items: flex-start;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.container {
+  justify-content: flex-start;
+}
+
+.card {
+  width: min(100%, 760px);
+  min-height: clamp(280px, 40dvh, 380px);
+}
+
+.card-content {
+  min-height: 140px;
+}
+
+.question-text {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.55;
+}

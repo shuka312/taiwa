@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>対話のタネ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <nav class="page-nav" aria-label="ページ切り替え">
+      <button type="button" onclick="showCardPage()">カード</button>
+      <button type="button" onclick="showAnswerPage()">答え・感想</button>
+      <button type="button" onclick="showHoldPage()">保留リスト</button>
+    </nav>
+
+
+    <div class="category-buttons"
+      style="margin-bottom: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+      <button type="button" class="cat-btn active" onclick="changeCategory('趣味', this)">趣味</button>
+      <button type="button" class="cat-btn" onclick="changeCategory('旅行', this)">旅行</button>
+      <button type="button" class="cat-btn" onclick="changeCategory('スポーツ', this)">スポーツ</button>
+      <button type="button" class="cat-btn" onclick="changeCategory('テレビ・ドラマ', this)">テレビ・ドラマ</button>
+      <button type="button" class="cat-btn" onclick="changeCategory('家族・親戚', this)">家族・親戚</button>
+      <button type="button" class="cat-btn" onclick="changeCategory('すべて', this)">すべて</button>
+    </div>
+
+
+
+
+    <section id="cardPage">
+      <h1>対話のタネ</h1>
+      <div class="card" id="cardElement" data-category="hobby">
+        <div class="cardheader" id="cardCategory">趣味</div>
+        <div class="card-content">
+          <p class="question-text" id="questionText">一番コレクションしたものや熱中した趣味は？</p>
+        </div>
+        <div class="card-footer">未来へ繋ぐ、心のアルバム</div>
+
+        <div class="card-decorations sports-decorations" aria-hidden="true">
+          <img class="decoration-baseball" src="images/card/baseball.png" alt="">
+          <img class="decoration-bat" src="images/card/baseball-bat.png" alt="">
+        </div>
+        <div class="card-decorations tv-decorations" aria-hidden="true">
+          <img class="decoration-tv" src="images/card/syouwa_tv_old.png" alt="">
+          <span class="decoration-star"></span>
+        </div>
+
+        <div class="card-decorations hobby-decorations" aria-hidden="true">
+          <img class="decoration-book" src="images/card/book.png" alt="">
+          <img class="decoration-mug" src="images/card/mug.png" alt="">
+        </div>
+
+        <div class="card-decorations family-decorations" aria-hidden="true">
+          <img class="decoration-house" src="images/card/ie.png" alt="">
+          <img class="decoration-house" src="images/card/kur-oba-.png" alt="">
+        </div>
+
+        <div class="card-decorations travel-decorations" aria-hidden="true">
+          <img class="decoration-volcano" src="images/card/yama.png" alt="">
+
+          <img class="decoration-airplane" src="images/card/airplane6_blue.png" alt="">
+
+
+        </div>
+
+
+      </div>
+
+
+
+      <div class="card-actions">
+        <button id="prevBtn" class="card-nav-btn prev-btn" type="button" onclick="previousCard()">
+          前のカードに戻る
+        </button>
+
+
+        <button class="card-nav-btn next-btn" type="button" onclick="nextCard()">
+          次のカードをめくる
+        </button>
+        <button id="holdBtn" class="card-nav-btn" type="button" onclick="toggleHeldCard()" aria-pressed="false">
+          ☆ あとで話す
+        </button>
+      </div>
+      <div class="pagination" id="countText">1/2</div>
+    </section>
+    <section id="answerPage" hidden>
+      <h1>答え・感想を書く</h1>
+      <p id="answerQuestion"></p>
+
+      <form id="answerForm">
+        <label for="answer">質問の答え</label><br>
+        <textarea id="answer" rows="6"></textarea><br><br>
+
+        <label for="impression">感想</label><br>
+        <textarea id="impression" rows="4"></textarea><br><br>
+
+        <button type="submit">保存する</button>
+      </form>
+      <p id="saveMessage" aria-live="polite"></p>
+    </section>
+    <section id="holdPage" hidden>
+      <h1>保留リスト</h1>
+      <div id="heldList" class="held-list">
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const cardsData = [
+      { category: "趣味", text: "一番コレクションしたものや\n熱中した趣味は？" },
+      { category: "趣味", text: "これから始めてみたい\n趣味は？" },
+      { category: "趣味", text: "自分の趣味でこれだけは\n譲れない\nこだわりは？" },
+      { category: "趣味", text: "子供の頃に夢中になって\n集めていたものは？" },
+      { category: "趣味", text: "時間と予算を気にせず\n1日中没頭できるとしたら\n何をする？" },
+      { category: "趣味", text: "休日のリラックス方法や\n最近のマイブームは？" },
+
+      { category: "旅行", text: "これまでに行った中で\n1番感動した\n最高の温泉地はどこ？" },
+      { category: "旅行", text: "今まで行った旅行先で\n一番料理が美味しかった\n場所は？" },
+      { category: "旅行", text: "昔行った旅行先で\nハプニングがあった\n思い出の場所は？" },
+      { category: "旅行", text: "一生に一度は\n行ってみたい憧れの\n海外や国内の場所は？" },
+      { category: "旅行", text: "これまでの旅の中で\n一番感動した\n絶景スポットは？" },
+      { category: "旅行", text: "旅行の計画は\n綿密に立てるタイプ？\nそれとも\n行き当たりばったり？" },
+
+      { category: "スポーツ", text: "人生で一番熱狂して見た\nスポーツの試合や大会は？" },
+      { category: "スポーツ", text: "今まで観戦した中で\n一番美味しかった\nスタジアムグルメは？" },
+      { category: "スポーツ", text: "今までで\n一番長く続いた運動や\n今も続けている運動は？" },
+      { category: "スポーツ", text: "学生時代に\n夢中になったスポーツや\n部活の思い出は？" },
+      { category: "スポーツ", text: "生で観てみたい\nまたは今からやってみたい\nスポーツは？" },
+      { category: "スポーツ", text: "応援している\nお気に入りの\nスポーツ選手やチームは？" },
+
+      { category: " テレビ・ドラマ", text: "今まで見た中で\n一番ハマった/感動した\nドラマと言えば何？" },
+      { category: " テレビ・ドラマ", text: "旅番組やグルメ番組を見て\n「行きたい！食べたい！」と\n思って実際に行った場所は？" },
+      { category: "テレビ・ドラマ", text: "家族みんなで\nリビングに集まって\n見ていた思い出の番組は何？" },
+      { category: "テレビ・ドラマ", text: "昔テレビやドラマで観て\n「素敵だな」と憧れた\n俳優さんや女優さん誰？" },
+      { category: "テレビ・ドラマ", text: "何度も繰り返し\n見返してしまう\n大好きな映画やアニメは？" },
+      { category: "テレビ・ドラマ", text: "子供の頃、毎週テレビの前で\n正座して待っていた\nお気に入りの番組は？" },
+
+      { category: "家族・親戚", text: "自分と一番\n性格や行動パターンが\n似ていると思う家族は誰？" },
+      { category: "家族・親戚", text: "子供の頃に家族によく\n連れて行ってもらった\n思い出の場所は？" },
+      { category: "家族・親戚", text: "実家の味といえば\n一番に思い出す\n手料理は？" },
+      { category: "家族・親戚", text: "家族から言われて\n今でも心に残っている\n忘れられない言葉は？" },
+      { category: "家族・親戚", text: "子供の頃、家族のなかで\n一番怒られた\n思い出のエピソードは？" },
+      { category: "家族・親戚", text: "親戚が集まったときに\n必ずと言っていいほど\n起きていた\n面白エピソードは？" },
+    ];
+
+
+
+
+
+
+    let currentCategory = "趣味";
+    let currentIndex = 0;
+    let currentCard = null;
+    const heldCardsStorageKey = "heldCards";
+
+    function loadHeldCards() {
+      try {
+        const heldCards = JSON.parse(
+          localStorage.getItem(heldCardsStorageKey) || "[]"
+        );
+
+        return Array.isArray(heldCards)
+          ? heldCards.filter(card =>
+            card &&
+            typeof card.category === "string" &&
+            typeof card.text === "string"
+          )
+          : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function getHeldCardKey(card) {
+      return JSON.stringify([card.category.trim(), card.text]);
+    }
+
+    function shuffleArray(array) {
+      const shuffled = [...array];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      return shuffled;
+    }
+
+    function getFilteredCards() {
+      const filtered =
+        currentCategory === "すべて"
+          ? cardsData
+          : cardsData.filter(card => card.category.trim() === currentCategory.trim());
+
+      return currentCategory === "すべて" ? shuffleArray(filtered) : filtered;
+    }
+
+    function updateCardView() {
+      const filtered = getFilteredCards();
+      currentCard = filtered[currentIndex];
+
+      if (!currentCard) {
+        currentIndex = 0;
+        return;
+      }
+      updateHoldButton();
+      const category = currentCard.category.trim();
+
+      document.getElementById("cardCategory").textContent = category;
+      document.getElementById("questionText").textContent = currentCard.text;
+      document.getElementById("countText").textContent = `${currentIndex + 1} / ${filtered.length}`;
+      document.getElementById("cardElement").dataset.category =
+
+        category === "旅行" ? "travel" :
+          category === "スポーツ" ? "sports" :
+            category == "テレビ・ドラマ" ? "tv" :
+              category === "家族・親戚" ? "family" :
+                "hobby";
+    }
+
+
+
+
+
+    function nextCard() {
+      const cardElement = document.getElementById("cardElement");
+      cardElement.style.opacity = "0";
+
+      setTimeout(() => {
+        const filtered = getFilteredCards();
+        currentIndex = (currentIndex + 1) % filtered.length;
+        updateCardView();
+        cardElement.style.opacity = "1";
+      }, 200);
+    }
+
+
+    function showCardPage() {
+      document.getElementById("answerPage").hidden = true;
+      document.getElementById("holdPage").hidden = true;
+      document.getElementById("cardPage").hidden = false;
+      updateHoldButton();
+    }
+
+    function showAnswerPage() {
+      document.getElementById("answerQuestion").textContent =
+        document.getElementById("questionText").textContent;
+      document.getElementById("saveMessage").textContent = "";
+      document.getElementById("holdPage").hidden = true;
+      document.getElementById("cardPage").hidden = true;
+      document.getElementById("answerPage").hidden = false;
+    }
+
+    function showHoldPage() {
+      document.getElementById("cardPage").hidden = true;
+      document.getElementById("answerPage").hidden = true;
+      document.getElementById("holdPage").hidden = false;
+      renderHeldCards();
+    }
+
+    document.getElementById("answerForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const entries = JSON.parse(localStorage.getItem("cardAnswers") || "[]");
+      entries.push({
+        question: document.getElementById("answerQuestion").textContent,
+        answer: document.getElementById("answer").value,
+        impression: document.getElementById("impression").value,
+        savedAt: new Date().toISOString()
+      });
+
+      localStorage.setItem("cardAnswers", JSON.stringify(entries));
+      document.getElementById("saveMessage").textContent = "保存しました。";
+    });
+
+    updateCardView();
+    function changeCategory(category, button) {
+      currentCategory = category;
+      currentIndex = 0;
+
+      document.querySelectorAll(".cat-btn").forEach((item) => {
+        item.classList.remove("active");
+      });
+      button.classList.add("active");
+
+      updateCardView();
+    }
+    function previousCard() {
+      const cardElement = document.getElementById("cardElement");
+      cardElement.style.opacity = "0";
+
+      setTimeout(() => {
+        const filtered = getFilteredCards();
+
+        if (filtered.length === 0) return;
+
+        currentIndex =
+          (currentIndex - 1 + filtered.length) % filtered.length;
+
+        updateCardView();
+        cardElement.style.opacity = "1";
+      }, 200);
+    }
+    function toggleHeldCard() {
+      if (!currentCard) return;
+
+      const heldCards = loadHeldCards();
+      const key = getHeldCardKey(currentCard);
+      const existingIndex = heldCards.findIndex(
+        card => getHeldCardKey(card) === key
+      );
+
+      if (existingIndex >= 0) {
+        heldCards.splice(existingIndex, 1);
+      } else {
+        heldCards.push({
+          category: currentCard.category,
+          text: currentCard.text
+        });
+      }
+
+      localStorage.setItem(heldCardsStorageKey, JSON.stringify(heldCards));
+      updateHoldButton();
+      renderHeldCards();
+    }
+
+    function updateHoldButton() {
+      const holdBtn = document.getElementById("holdBtn");
+      if (!holdBtn || !currentCard) return;
+
+      const key = getHeldCardKey(currentCard);
+      const isHeld = loadHeldCards().some(
+        card => getHeldCardKey(card) === key
+      );
+
+      holdBtn.textContent = isHeld ? "★ 保留済み" : "☆ あとで話す";
+      holdBtn.setAttribute("aria-pressed", String(isHeld));
+    }
+
+    function renderHeldCards() {
+      const heldList = document.getElementById("heldList");
+      heldList.replaceChildren();
+
+      const heldCards = loadHeldCards();
+
+      if (heldCards.length === 0) {
+        const emptyText = document.createElement("p");
+        emptyText.textContent = "保留したカードはありません。";
+        heldList.appendChild(emptyText);
+        return;
+      }
+
+      heldCards.forEach((card, index) => {
+        const item = document.createElement("div");
+        item.className = "held-card";
+
+        const category = document.createElement("div");
+        category.className = "held-card-category";
+        category.textContent = card.category.trim();
+
+        const question = document.createElement("div");
+        question.className = "held-card-question";
+        question.textContent = card.text;
+
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.className = "held-open-button";
+        openButton.textContent = "元のカードに戻る";
+        openButton.onclick = () => openHeldCard(card);
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "held-remove-button";
+        removeButton.textContent = "解除";
+        removeButton.onclick = () => removeHeldCard(index);
+
+        item.append(category, question, openButton, removeButton);
+        heldList.appendChild(item);
+      });
+    }
+    function openHeldCard(card) {
+      currentCategory = card.category.trim();
+
+      const filtered = cardsData.filter(item =>
+        item.category.trim() === currentCategory);
+
+      currentIndex = filtered.findIndex(item =>
+        item.text === card.text
+      );
+
+      if (currentIndex < 0) {
+        return;
+      }
+
+
+      document.getElementById("holdPage").hidden = true;
+      document.getElementById("answerPage").hidden = true;
+      document.getElementById("cardPage").hidden = false;
+      updateCardView();
+      updateHoldButton();
+    }
+
+
+    function removeHeldCard(index) {
+      const heldCards = loadHeldCards();
+
+      if (index < 0 || index >= heldCards.length) {
+        return;
+      }
+
+      heldCards.splice(index, 1);
+      localStorage.setItem(heldCardsStorageKey, JSON.stringify(heldCards));
+
+      renderHeldCards();
+      updateHoldButton();
+    }
+
+
+
+  </script>
+</body>
+
+</html>
