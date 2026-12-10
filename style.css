@@ -1251,3 +1251,34 @@ body {
   font-size: clamp(1.5rem, 3vw, 2.2rem);
   line-height: 1.55;
 }
+body {
+  padding: 4px 16px 8px;
+}
+
+.page-nav {
+  margin-bottom: 6px;
+}
+
+.category-buttons {
+  margin-bottom: 6px !important;
+}
+
+#cardPage h1 {
+  margin: 2px 0 6px;
+}
+
+.card {
+  min-height: clamp(240px, 34dvh, 330px);
+  padding-top: 12px;
+}
+
+.card-actions {
+  margin-top: 8px;
+}
+
+.pagination {
+  margin-top: 4px;
+}
+.container {
+  transform: translateY(16px);
+}
