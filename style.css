@@ -1282,3 +1282,19 @@ body {
 .container {
   transform: translateY(16px);
 }
+body {
+  padding: 16px;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.container {
+  transform: none;
+  justify-content: center;
+}
+@media (max-width: 480px) {
+  body {
+    padding-top: 48px;
+  }
+}
