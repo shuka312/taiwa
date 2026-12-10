@@ -1298,3 +1298,19 @@ body {
     padding-top: 48px;
   }
 }
+@media (max-width: 480px) {
+  body {
+    background:
+      repeating-radial-gradient(
+        circle at top,
+        rgba(255, 255, 255, 0.5),
+        transparent 30%
+      ),
+      linear-gradient(
+        180deg,
+        var(--bg-warm) 0%,
+        var(--bg-cream) 100%
+      );
+    background-attachment: scroll, scroll;
+  }
+}
