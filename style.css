@@ -1333,3 +1333,14 @@ body {
   }
 }
 
+@media (max-width: 540px) {
+  body {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .card-content {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
