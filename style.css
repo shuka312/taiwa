@@ -147,7 +147,9 @@ textarea {
 
 @media (max-width: 540px) {
   body {
-    padding: 18px 12px;
+    padding-left: 8px;
+    padding-right: 8px;
+
   }
 
   .page-nav {
