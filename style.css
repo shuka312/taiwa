@@ -1314,3 +1314,19 @@ body {
     background-attachment: scroll, scroll;
   }
 }
+@media (max-width: 540px) {
+  .held-card {
+    justify-content: flex-start;
+    padding: 108px 16px 16px;
+  }
+
+  .held-card-category {
+    top: 18px;
+    min-height: 68px;
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+
+  .held-card-question {
+    margin-top: 0;
+  }
+}
