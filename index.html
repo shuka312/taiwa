@@ -130,8 +130,8 @@
       { category: "旅行", text: "旅行の計画は\n綿密に立てるタイプ？\nそれとも\n行き当たりばったり？" },
 
       { category: "スポーツ", text:"人生で一番熱狂して見たスポーツの試合や大会は？",
-                             pctext: "人生で一番熱狂して見た\nスポーツの試合や大会は？",
-                            mobiletext:"人生で一番熱狂して\n見たスポーツの試合や大会は？"
+                             pcText: "人生で一番熱狂して見た\nスポーツの試合や大会は？",
+                            mobileText:"人生で一番熱狂して\n見たスポーツの試合や大会は？"
           
        },
       { category: "スポーツ", text: "今まで観戦した中で\n一番美味しかった\nスタジアムグルメは？" },
@@ -139,36 +139,36 @@
       { category: "スポーツ", text: "学生時代に\n夢中になったスポーツや\n部活の思い出は？" },
 
       { category: "スポーツ", text:"生で観てみたいまたは今からやってみたいスポーツは？",
-                            pctext: "生で観てみたい\nまたは今からやってみたい\nスポーツは？",
-                            mobiletext:"生で観てみたい\nまたは\n今からやってみたい\nスポーツは？"
+                            pcText: "生で観てみたい\nまたは今からやってみたい\nスポーツは？",
+                            mobileText:"生で観てみたい\nまたは\n今からやってみたい\nスポーツは？"
        },
 
       { category: "スポーツ",text: "応援しているお気に入りのスポーツ選手やチームは？",
-                             pctext: "応援している\nお気に入りの\nスポーツ選手やチームは？",
-                             mobiletext:"応援している\nお気に入りの\nスポーツ選手や\nチームは？"
+                             pctTxt: "応援している\nお気に入りの\nスポーツ選手やチームは？",
+                             mobileText:"応援している\nお気に入りの\nスポーツ選手や\nチームは？"
        },
 
       { category: " テレビ・ドラマ", text: "今まで見た中で\n一番ハマった/感動した\nドラマと言えば何？" },
 
       { category: " テレビ・ドラマ", text: "旅番組やグルメ番組を見て「行きたい！食べたい！」と思って実際に行った場所は？",
-                                    pctext: "旅番組やグルメ番組を見て\n「行きたい！食べたい！」と\n思って実際に行った場所は？",
-                                    mobiletext:"旅番組やグルメ番組を\n見て\n「行きたい！食べたい！\nと思って実際に\n行った場所は？"
+                                    pcText: "旅番組やグルメ番組を見て\n「行きたい！食べたい！」と\n思って実際に行った場所は？",
+                                    mobileText:"旅番組やグルメ番組を\n見て\n「行きたい！食べたい！\nと思って実際に\n行った場所は？"
        },
       { category: "テレビ・ドラマ", text: "家族みんなで\nリビングに集まって\n見ていた思い出の番組は何？" },
       { category: "テレビ・ドラマ", text: "昔テレビやドラマで観て\n「素敵だな」と憧れた\n俳優さんや女優さん誰？" },
 
       { category: "テレビ・ドラマ", text:"何度も繰り返し見返してしまう大好きな映画やアニメは？",
-                                   pctext: "何度も繰り返し\n見返してしまう\n大好きな映画やアニメは？",
-                                   mobiletext:"何度も繰り返し\n見返してしまう\n大好きな\n映画やアニメは？"  
+                                   pcText: "何度も繰り返し\n見返してしまう\n大好きな映画やアニメは？",
+                                   mobileText:"何度も繰り返し\n見返してしまう\n大好きな\n映画やアニメは？"  
        },
       { category: "テレビ・ドラマ",text: "子供の頃 毎週テレビの前で正座して待っていたお気に入りの番組は？",
-                                  pctext: "子供の頃 毎週テレビの前で\n正座して待っていた\nお気に入りの番組は？",
-                                  mobiletext:"子供の頃\n毎週テレビの前で\n正座して待っていた\nお気に入りの番組は？"
+                                  pcText: "子供の頃 毎週テレビの前で\n正座して待っていた\nお気に入りの番組は？",
+                                  mobileText:"子供の頃\n毎週テレビの前で\n正座して待っていた\nお気に入りの番組は？"
        },
 
       { category: "家族・親戚", text: "自分と一番性格や行動パターンが似ていると思う家族は？",
-                               pctext: "自分と一番\n性格や行動パターンが\n似ていると思う家族は？",
-                               mobiletext:"自分と一番\n性格や行動パターンが\n似ていると思う\n家族は？"
+                               pcText: "自分と一番\n性格や行動パターンが\n似ていると思う家族は？",
+                               mobileText:"自分と一番\n性格や行動パターンが\n似ていると思う\n家族は？"
       },
       { category: "家族・親戚", text: "子供の頃に家族によく\n連れて行ってもらった\n思い出の場所は？" },
       { category: "家族・親戚", text: "実家の味といえば\n一番に思い出す\n手料理は？" },
@@ -239,8 +239,8 @@
       const category = currentCard.category.trim();
 
       document.getElementById("cardCategory").textContent = category;
-      document.getElementById("questionText").textContent = window.matchMedia("(max-width:540px)").matches? currentCard.mobileText
-    : currentCard.pcText;
+      document.getElementById("questionText").textContent = window.matchMedia("(max-width:540px)").matches?(currentCard.mobileText||currentCard.text)
+     :(currentCard.pcText||currentCard.text);
       document.getElementById("countText").textContent = `${currentIndex + 1} / ${filtered.length}`;
       document.getElementById("cardElement").dataset.category =
 
