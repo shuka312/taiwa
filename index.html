@@ -7,14 +7,39 @@
   <title>対話のタネ</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+
   <div class="container">
     <nav class="page-nav" aria-label="ページ切り替え">
-      <button type="button" onclick="showCardPage()">カード</button>
-      <button type="button" onclick="showAnswerPage()">答え・感想</button>
-      <button type="button" onclick="showHoldPage()">保留リスト</button>
-    </nav>
+      <button 
+      type="button"
+      class="menu-toggle"
+      aria-errormessage="false"
+      aria-controls="page-menu">
+         ☰ メニュー
+    </button>
+<div class="page-menu" id="page-menu">
+    <button type="button" onclick="showCardPage()">カード</button>
+    <button type="button" onclick="showAnswerPage()">答え・感想</button>
+    <button type="button" onclick="showHoldPage()">保留リスト</button>
+
+    <div class="mobile-category-menu" aria-label="カテゴリ切り替え">
+      <button type="button" class="cat-btn active"
+        onclick="changeCategory('趣味', this)">趣味</button>
+      <button type="button" class="cat-btn"
+        onclick="changeCategory('旅行', this)">旅行</button>
+      <button type="button" class="cat-btn"
+        onclick="changeCategory('スポーツ', this)">スポーツ</button>
+      <button type="button" class="cat-btn"
+        onclick="changeCategory('テレビ・ドラマ', this)">テレビ・ドラマ</button>
+      <button type="button" class="cat-btn"
+        onclick="changeCategory('家族・親戚', this)">家族・親戚</button>
+      <button type="button" class="cat-btn"
+        onclick="changeCategory('すべて', this)">すべて</button>
+    </div>
+  </div>
+</nav>
+
 
 
     <div class="category-buttons"
@@ -449,7 +474,20 @@
       renderHeldCards();
       updateHoldButton();
     }
+const menuToggle = document.querySelector(".menu-toggle");
+const pageMenu = document.getElementById("page-menu");
 
+menuToggle.addEventListener("click", () => {
+  const isOpen = pageMenu.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.querySelectorAll(".page-menu button").forEach((button) => {
+  button.addEventListener("click", () => {
+    pageMenu.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  });
+});
 
   </script>
 </body>

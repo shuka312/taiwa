@@ -1471,3 +1471,46 @@ body {
     font-size: 0.85rem;
   }
 }
+@media (max-width: 540px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .card,
+  .held-card {
+    width: calc(100% - 24px);
+  }
+}
+@media (max-width: 540px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .page-menu {
+    display: none;
+  }
+
+  .page-menu.open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .page-menu button {
+    width: 100%;
+  }
+}
+@media (min-width: 541px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .page-menu {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .page-menu button {
+    flex: 1;
+  }
+}
