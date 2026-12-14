@@ -1387,8 +1387,87 @@ body {
   font-size: 1.22rem;
 }
 @media (min-width: 768px) {
+  .card .question-text,
   .card[data-category="travel"] .question-text {
-    font-size: clamp(2.3rem, 3.5vw, 3rem);
-    line-height: 1.35;
+    font-size: clamp(1.9rem, 2.5vw, 2.4rem);
+    line-height: 1.4;
+  }
+}
+@media (max-width: 540px) {
+  body {
+    padding: 8px 8px;
+  }
+
+  .page-nav {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .page-nav button {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+
+  .category-buttons {
+    gap: 6px;
+    margin-bottom: 6px !important;
+  }
+
+  .cat-btn {
+    min-height: 36px;
+    padding: 6px 8px;
+    font-size: 0.82rem;
+  }
+
+  #cardPage h1 {
+    margin: 2px 0 4px;
+    font-size: 1.25rem;
+  }
+
+  .card,
+  .card[data-category="travel"],
+  .card[data-category="hobby"],
+  .card[data-category="sports"],
+  .card[data-category="tv"],
+  .card[data-category="family"] {
+    min-height: 220px;
+    padding: 10px 14px 52px;
+  }
+
+  .cardheader,
+  .card[data-category="hobby"] .cardheader {
+    min-height: 44px;
+    margin-bottom: 6px;
+    padding: 5px 14px;
+    font-size: 1.05rem;
+  }
+
+  .question-text,
+  .card[data-category="travel"] .question-text {
+    font-size: clamp(1.05rem, 5vw, 1.25rem);
+    line-height: 1.4;
+  }
+
+  .card-actions {
+    margin-top: 6px;
+    gap: 6px;
+  }
+
+  .card-nav-btn,
+  .next-btn,
+  #holdBtn {
+    min-height: 40px;
+    padding: 7px 14px;
+    font-size: 0.95rem;
+  }
+
+  .card-footer {
+    font-size: 0.75rem;
+  }
+
+  .pagination {
+    margin-top: 2px;
+    font-size: 0.85rem;
   }
 }
