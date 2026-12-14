@@ -1445,7 +1445,7 @@ body {
 
   .question-text,
   .card[data-category="travel"] .question-text {
-    font-size: clamp(1.05rem, 5vw, 1.25rem);
+    font-size: clamp(1.75rem, 5.3vw, 1.35rem);
     line-height: 1.4;
   }
 
@@ -1577,13 +1577,15 @@ body {
 
 
 @media (min-width: 541px) {
-  .page-menu {
+  .page-nav{
     display: flex;
-    width: 100%;
-    gap: 10px;
+justify-content: center;
   }
-
-  .page-menu > button {
-    flex: 1;
+  .page-menu{
+    width: auto;
+    justify-content: center;
   }
+.page-menu>button{
+flex: 0 1 auto;
+}
 }
