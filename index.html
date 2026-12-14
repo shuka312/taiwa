@@ -284,6 +284,7 @@
       document.getElementById("answerPage").hidden = true;
       document.getElementById("holdPage").hidden = true;
       document.getElementById("cardPage").hidden = false;
+         document.querySelector(".container").classList.add("show-mobile-categories");
       updateHoldButton();
     }
 
@@ -294,12 +295,14 @@
       document.getElementById("holdPage").hidden = true;
       document.getElementById("cardPage").hidden = true;
       document.getElementById("answerPage").hidden = false;
+            document.querySelector(".container").classList.remove("show-mobile-categories");
     }
 
     function showHoldPage() {
       document.getElementById("cardPage").hidden = true;
       document.getElementById("answerPage").hidden = true;
       document.getElementById("holdPage").hidden = false;
+            document.querySelector(".container").classList.remove("show-mobile-categories");
       renderHeldCards();
     }
 
