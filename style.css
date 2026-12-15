@@ -1589,3 +1589,12 @@ justify-content: center;
 flex: 0 1 auto;
 }
 }
+@media (min-width: 541px) {
+  .category-buttons {
+    display: none !important;
+  }
+
+  .container.show-mobile-categories .category-buttons {
+    display: flex !important;
+  }
+}
