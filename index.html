@@ -96,28 +96,27 @@
       </div>
       <div class="pagination" id="countText">1/2</div>
     </section>
+
     <section id="answerPage" hidden>
       <h1>答え・感想を書く</h1>
-      <p id="answerQuestion"></p>
-
-      <form id="answerForm">
-        <label for="answer">質問の答え</label><br>
-        <textarea id="answer" rows="6"></textarea><br><br>
-
-        <label for="impression">感想</label><br>
-        <textarea id="impression" rows="4"></textarea><br><br>
-
-        <button type="submit">保存する</button>
-      </form>
-      <p id="saveMessage" aria-live="polite"></p>
-    </section>
-    <section id="holdPage" hidden>
-      <h1>保留リスト</h1>
-      <div id="heldList" class="held-list">
-
+      <p id="answerQuestion" class="answer-question-lead"></p>
+<p class="google-form-wrapper">
+      使ってみた感想や、心に残ったエピソードを下のフォームから送ってください。
+</p>
+    <div class="google-form-wrapper">
+      <iframe
+      src="https://docs.google.com/forms/d/e/1FAIpQLSemAJC3iz0_YrHXuKx212A_UV0Mx1pdoWQ0Ers-zd0D8gjmHQ/viewform?embedded=true"
+      width="100%"
+      height="897"
+      frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="答え・感想フォーム">
+          読み込んでいます…
+        </iframe>
       </div>
     </section>
-  </div>
+
 
   <script>
     const cardsData = [
@@ -291,12 +290,12 @@
     function showAnswerPage() {
       document.getElementById("answerQuestion").textContent =
         document.getElementById("questionText").textContent;
-      document.getElementById("saveMessage").textContent = "";
       document.getElementById("holdPage").hidden = true;
       document.getElementById("cardPage").hidden = true;
       document.getElementById("answerPage").hidden = false;
             document.querySelector(".container").classList.remove("show-mobile-categories");
     }
+    
 
     function showHoldPage() {
       document.getElementById("cardPage").hidden = true;
@@ -306,20 +305,7 @@
       renderHeldCards();
     }
 
-    document.getElementById("answerForm").addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const entries = JSON.parse(localStorage.getItem("cardAnswers") || "[]");
-      entries.push({
-        question: document.getElementById("answerQuestion").textContent,
-        answer: document.getElementById("answer").value,
-        impression: document.getElementById("impression").value,
-        savedAt: new Date().toISOString()
-      });
-
-      localStorage.setItem("cardAnswers", JSON.stringify(entries));
-      document.getElementById("saveMessage").textContent = "保存しました。";
-    });
+    
 
     updateCardView();
     function changeCategory(category, button) {
@@ -478,6 +464,10 @@ document.querySelectorAll(".page-menu button").forEach((button) => {
 });
 
   </script>
+    <section id="holdPage" hidden>
+    <h1>保留リスト</h1>
+    <div id="heldList" class="held-list"></div>
+  </section>
 </body>
 
 </html>

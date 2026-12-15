@@ -1598,3 +1598,57 @@ flex: 0 1 auto;
     display: flex !important;
   }
 }
+
+/* =========================================================
+   答え・感想ページ（Googleフォーム埋め込み）
+   ========================================================= */
+#answerPage {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.answer-question-lead {
+  margin: 0 0 10px;
+  padding: 12px 16px;
+  border-left: 4px solid var(--bordeaux);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  text-align: left;
+}
+
+.answer-form-note {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  color: var(--dark-brown);
+}
+
+.google-form-wrapper {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  border: 2px solid rgba(122, 40, 40, 0.2);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: 0 12px 24px rgba(74, 32, 32, 0.1);
+}
+
+.google-form-wrapper iframe {
+  display: block;
+  width: 100%;
+  min-height: 897px;
+  border: none;
+  background: #ffffff;
+}
+
+@media (max-width: 540px) {
+  .google-form-wrapper {
+    width: calc(100% - 24px);
+    border-radius: 16px;
+  }
+
+  .google-form-wrapper iframe {
+    min-height: 780px;
+  }
+}
