@@ -98,22 +98,23 @@
     </section>
 
     <section id="answerPage" hidden>
-      <h1>答え・感想を書く</h1>
-      <p id="answerQuestion" class="answer-question-lead"></p>
-<p class="google-form-wrapper">
-      使ってみた感想や、心に残ったエピソードを下のフォームから送ってください。
-</p>
-    <div class="google-form-wrapper">
+      <div class="feedback-wrap">
+      <div class="feedback-banner">
+     <div class="feedback-banner__label">感想・ご意見フォーム</div>
+     <div class="feedback-banner__question">
+    直前にみていた質問「<span id="answerQuestion"></span>」
+     </div>
+     <p class="feedback-banner__note"></p>
+       使ってみた感想や、会話がはずんだ質問、文字の大きさや追加してほしい質問などを下のフォームからお知らせください。
+      </p>
+      </div>
+   
+   
       <iframe
+      class="feedback-form-frame"
       src="https://docs.google.com/forms/d/e/1FAIpQLSemAJC3iz0_YrHXuKx212A_UV0Mx1pdoWQ0Ers-zd0D8gjmHQ/viewform?embedded=true"
-      width="100%"
-      height="897"
-      frameborder="0"
-          marginheight="0"
-          marginwidth="0"
-          title="答え・感想フォーム">
-          読み込んでいます…
-        </iframe>
+      title="対話のタネ 答え"
+      loading="lazy"></iframe>
       </div>
     </section>
 

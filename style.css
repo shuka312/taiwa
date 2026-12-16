@@ -1652,3 +1652,100 @@ flex: 0 1 auto;
     min-height: 780px;
   }
 }
+.feedback-section {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+.feedback-banner {
+  background-color: #fbf7f2;
+  border: 2px solid #5a2332;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.feedback-banner__eyebrow {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #5a2332;
+  margin-bottom: 6px;
+}
+
+.feedback-banner__question {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #222222;
+  margin-bottom: 8px;
+}
+
+.feedback-banner__note {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #444444;
+  margin: 0;
+}
+
+.feedback-form-frame {
+  display: block;
+  width: 100%;
+  min-height: 1150px;
+  border: 2px solid #5a2332;
+  border-radius: 16px;
+  background-color: #ffffff;
+}
+.feedback-wrap,
+.feedback-wrap * {
+  box-sizing: border-box;
+}
+
+.feedback-wrap {
+  width: 100%;
+  max-width: 780px;
+  margin: 16px auto 36px;
+  padding: 0 12px;
+}
+
+.feedback-banner {
+  background-color: #fbf7f2;
+  border: 2px solid #5a2332;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.feedback-banner__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #5a2332;
+  margin-bottom: 6px;
+}
+
+.feedback-banner__question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: #222222;
+  margin-bottom: 8px;
+}
+
+.feedback-banner__desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #444444;
+  margin: 0;
+}
+
+.feedback-iframe {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 1280px;
+  border: 2px solid #5a2332;
+  border-radius: 14px;
+  background-color: #ffffff;
+}
