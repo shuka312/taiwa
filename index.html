@@ -82,6 +82,7 @@
 
 
       <div class="card-actions">
+        
         <button id="prevBtn" class="card-nav-btn prev-btn" type="button" onclick="previousCard()">
           前のカードに戻る
         </button>
@@ -93,7 +94,13 @@
         <button id="holdBtn" class="card-nav-btn" type="button" onclick="toggleHeldCard()" aria-pressed="false">
           ☆ あとで話す
         </button>
+
       </div>
+            <label class="pc-note" for="pcNote">
+        話した内容
+        <textarea id="pcNote" rows="4"
+          placeholder="話した内容をメモできます"></textarea>
+      </label>
       <div class="pagination" id="countText">1/2</div>
     </section>
 
