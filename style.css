@@ -1787,3 +1787,28 @@ flex: 0 1 auto;
     max-width: fit-content !important;
   }
 }
+@media (max-width: 540px) {
+  button {
+    min-height: 52px;
+    font-size: 1rem;
+  }
+
+  .menu-toggle {
+    min-height: 52px;
+  }
+
+  .cat-btn,
+  .mobile-category-menu .cat-btn {
+    min-height: 48px;
+  }
+
+  .page-menu > button,
+  .card-nav-btn,
+  .next-btn,
+  #holdBtn,
+  .held-open-button,
+  .held-remove-button {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+}
