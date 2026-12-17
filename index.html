@@ -473,6 +473,22 @@ document.querySelectorAll(".page-menu button").forEach((button) => {
   });
 });
 
+document.addEventListener("keydown", (event) => {
+  if (window.innerWidth <= 540) return;
+
+  const cardPage = document.getElementById("cardPage");
+  if (cardPage.hidden) return;
+
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    nextCard();
+  }
+
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    previousCard();
+  }
+});
   </script>
     <section id="holdPage" hidden>
     <h1>保留リスト</h1>
