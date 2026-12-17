@@ -1871,3 +1871,52 @@ flex: 0 1 auto;
   margin-right: auto;
   text-align: center;
 }
+@media (min-width: 541px) {
+  .card,
+  .card[data-category="travel"],
+  .card[data-category="hobby"],
+  .card[data-category="sports"],
+  .card[data-category="tv"],
+  .card[data-category="family"] {
+    height: 360px;
+    min-height: 360px;
+  }
+
+  .card-actions,
+  .pagination {
+    position: relative;
+  }
+}
+@media (min-width: 541px) {
+  .card-content {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .question-text,
+  .card[data-category="travel"] .question-text {
+    max-height: 160px;
+    overflow-y: auto;
+  }
+}@media (min-width: 541px) {
+  .card,
+  .card[data-category="travel"],
+  .card[data-category="hobby"],
+  .card[data-category="sports"],
+  .card[data-category="tv"],
+  .card[data-category="family"] {
+    height: auto;
+    min-height: 360px;
+  }
+
+  .card-content {
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .question-text,
+  .card[data-category="travel"] .question-text {
+    max-height: none;
+    overflow: visible;
+  }
+}
